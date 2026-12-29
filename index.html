@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammad Shehab</title>
+<meta name="claude:search" content="Personal portfolio website of an AI and machine learning engineer. Visitors try a small meeting-search demo, read project case studies with measured results, and find skills, experience and contact links. Bold red, black and white Swiss-style layout. Also known as a developer portfolio, online CV or resume site.">
+<meta name="description" content="Mohammad Shehab, AI / Machine Learning Engineer. LLM fine-tuning, RAG and NLP systems in Python.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#595959,#b0b0b0);--line:light-dark(#0b0b0b,#f4f4f4);--track:light-dark(#e6e6e6,#2c2c2c);--red:light-dark(#d90029,#ff5468);--field:#d10027}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:clamp(24px,3vw,32px)}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{background:var(--field);color:#fff;padding-top:0}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:10px;margin-bottom:clamp(24px,4vw,52px);border-bottom:3px solid #fff}
+nav a{padding:10px 0;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(38px,6vw,52px)}.role{font-size:20px;font-weight:600;margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #fff;font-weight:600;text-decoration:none}
+.links a:first-child,.links a:hover{background:#fff;color:#a8001f}
+.demo{margin-top:clamp(28px,4vw,48px)}
+.demo .cap{font-weight:600;margin-bottom:10px}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+.qs button{font:600 16px/1.3 inherit;font-family:inherit;color:#fff;background:#8f001b;border:0;min-height:44px;padding:8px 14px;text-align:start;cursor:pointer}
+.qs button[aria-pressed=true]{background:#0b0b0b}
+#wave{display:block;width:100%;height:clamp(110px,17vw,190px);margin:18px 0 14px}
+#wave rect{fill:#8f001b;transition:fill .25s}#wave .on rect{fill:#fff}
+#hits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+#hits li{border-top:3px solid #fff;padding-top:8px}#hits b{display:block}#hits small{display:block;font-size:14px;margin-top:4px}
+.note{font-size:14px;margin-top:16px}
+@media(max-width:640px){.top,#hits{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top"><div class="in">
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="top"><div><h1>Mohammad Shehab</h1><p class="role">AI / Machine Learning Engineer</p></div>
+<div><p>I fine-tune and deploy LLM and NLP systems in Python. I hold a B.Sc. in AI &amp; Data Science, work in Arabic and English, and am based in Amman, open to relocating to the UAE or Saudi Arabia.</p>
+<div class="links"><a href="mailto:mhmd.nsem04@gmail.com">Email me</a><a href="https://github.com/howxyz">GitHub</a><a href="https://huggingface.co/howxyz">Hugging Face</a><a href="https://linkedin.com/in/mhmd-nsem-shehab-a564242b9">LinkedIn</a></div></div></div>
+<div class="demo"><p class="cap">Ask a meeting a question. White marks the three moments that hybrid search finds.</p>
+<div class="qs" id="qs"></div>
+<svg id="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" role="img" aria-label="Audio waveform of a sample meeting, with the retrieved moments highlighted"></svg>
+<ol id="hits" aria-live="polite"></ol>
+<p class="note">Illustration with a made-up meeting and preset rankings. The two rankings are merged with Reciprocal Rank Fusion, the method Meetly uses.</p></div>
+</div></header>
+
+<style>
+.proj{border-top:4px solid var(--line);margin-top:36px;padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:20px 48px}
+.num{font-size:clamp(60px,9vw,112px);font-weight:800;font-stretch:112%;line-height:.95;letter-spacing:-.03em;color:var(--red)}
+.num+p{font-weight:600;margin-top:8px}.when{color:var(--mute);margin:6px 0 14px}
+.proj ul{margin:14px 0;padding-inline-start:20px;max-width:68ch}.proj li{margin-bottom:8px}
+.go{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:600}.go a{padding:9px 0}
+.bars{margin:18px 0;max-width:620px}.bars div{margin-bottom:12px}.bars span{display:flex;justify-content:space-between;gap:12px}
+.bars i{display:block;height:16px;background:var(--track);margin-top:4px}.bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}.bars .hi i::before{background:var(--red)}
+@media(max-width:640px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><section class="band" id="projects"><div class="in"><h2>Projects</h2>
+
+<article class="proj"><div><div class="num">7.8</div><p>out of 10 on the ELITR-Bench meeting question benchmark</p></div>
+<div><h3>Meetly, an AI meeting assistant</h3><p class="when">Personal project, 2026</p>
+<p>A bilingual web app that turns meeting recordings into minutes, emails them as branded PDFs, and answers questions across every meeting.</p>
+<ul><li>Google Gemini produces speaker-labelled, timestamped transcripts; OpenAI GPT writes the structured minutes.</li>
+<li>The chatbot fuses OpenAI embeddings and BM25 with Reciprocal Rank Fusion over speaker-aware chunks.</li>
+<li>Tested on 271 human-written questions about 18 real online meetings. An LLM judge scored 76% of answers 8 or higher, and the average is within 0.3 points of giving the model the full transcript.</li>
+<li>Runs in Docker Compose on AWS EC2 behind Caddy, with a custom domain and Google sign-in.</li></ul>
+<div class="bars"><p><b>Prompt tokens per question, cut by 68%</b></p><div><span>Before<b>100%</b></span><i style="--w:100%"></i></div><div class="hi"><span>Full summaries only for matched meetings<b>32%</b></span><i style="--w:32%"></i></div></div>
+<div class="go"><a href="https://meetly.cyou">Open Meetly</a><a href="https://github.com/howxyz/MEETLY">Code</a></div></div></article>
+
+<article class="proj"><div><div class="num">57.4%</div><p>test joint goal accuracy on MultiWOZ 2.2, on par with published AG-DST (57.3%)</p></div>
+<div><h3>Dialogue state tracking with Llama 3.2 3B</h3><p class="when">Solo project, December 2026</p>
+<p>Fine-tuned with QLoRA (4-bit NF4) on a single T4 GPU, reaching 92.7% slot F1.</p>
+<ul><li>Found that my reported 53.7% was inflated: duplicated dialogues with conflicting labels hid a true score of 41.3%.</li>
+<li>Wrote a data-quality audit, fixed the pipeline and retrained.</li>
+<li>Training survives interruptions, with checkpoints backed up to the Hugging Face Hub and automatic resume.</li></ul>
+<div class="bars"><p><b>Validation joint goal accuracy</b></p><div><span>True score before the fix<b>41.3%</b></span><i style="--w:41.3%"></i></div><div class="hi"><span>After the fix<b>60.9%</b></span><i style="--w:60.9%"></i></div></div>
+<div class="go"><a href="https://huggingface.co/howxyz/Llama-3.2-3B-MultiWOZ2.2-DST-QLoRA">Model</a><a href="https://github.com/howxyz/multiwoz-dst-qlora">Code</a></div></div></article>
+
+<article class="proj"><div><div class="num">88%</div><p>of loss-making orders caught, at 90% accuracy</p></div>
+<div><h3>Global Superstore sales analysis</h3><p class="when">Primeor Solutions virtual internship, December 2026</p>
+<p>An end-to-end pipeline on more than 51,000 retail orders, from cleaning to modelling to a 7-page Power BI dashboard.</p>
+<ul><li>Gradient Boosting flags loss-making orders; Extra Trees predicts order profit (R² 0.74 on unseen orders). Each was chosen from 7 models with 5-fold cross-validation.</li>
+<li>The dashboard shows that discounts above 20% drive most losses.</li></ul>
+<div class="bars"><p><b>VIP segment, one of 5 groups among 795 customers</b></p><div><span>Share of customers<b>14%</b></span><i style="--w:14%"></i></div><div class="hi"><span>Share of profit<b>32%</b></span><i style="--w:32%"></i></div></div>
+<div class="go"><a href="https://github.com/howxyz/Primeor_AI_ML_Superstore_Analysis">Code</a></div></div></article>
+
+<article class="proj"><div><div class="num">96.2%</div><p>F1-score for screening from clinical data</p></div>
+<div><h3>Two-stage Alzheimer's prediction</h3><p class="when">Graduation project, Hashemite University, September 2025 to June 2026</p>
+<ul><li>Stage one screens patients on clinical data, with inputs cut from 32 features to 7.</li>
+<li>Stage two classifies MRI scans into four dementia stages with a ResNet50V2 network and transfer learning.</li></ul></div></article>
+</div></section>
+
+<style>
+.black{background:#0b0b0b;color:#fff}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:28px}
+.two>div{border-top:3px solid #fff;padding-top:14px}.two h3{font-size:22px;margin-bottom:4px}.two p+p{margin-top:10px}.black .when{color:#bdbdbd;margin:0}
+dl{margin:28px 0 0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:4px 48px;border-top:2px solid var(--line);padding:14px 0}dt{font-weight:800}dd{margin:0}
+@media(max-width:640px){.two,dl div{grid-template-columns:minmax(0,1fr)}}
+.end{background:var(--field);color:#fff}.end .mail{display:inline-block;font-size:clamp(20px,4.6vw,40px);font-weight:800;margin:18px 0 8px;overflow-wrap:anywhere}
+</style>
+<section class="band black" id="experience"><div class="in"><h2>Experience and education</h2><div class="two">
+<div><h3>1st place, Medical Track</h3><p class="when">AI &amp; Employability Week, April 2026</p><p>National inter-university competition. The winning concept is an earpiece that recognises voices and tells Alzheimer's patients who is speaking.</p></div>
+<div><h3>AI Engineer Intern, AIMSTYLE</h3><p class="when">Amman, July to November 2026</p><p>Prototyped the AI meeting-summary tool that later became Meetly, and used an AI agent to build local-business lead lists for web-design outreach.</p></div>
+<div><h3>B.Sc. AI &amp; Data Science</h3><p class="when">Hashemite University, Zarqa, 2022 to 2026</p></div>
+<div><h3>Certifications</h3><p>Python for Machine Learning &amp; Data Science Masterclass, Udemy</p><p>Attention Mechanism, Google Cloud</p></div>
+</div></div></section>
+
+<section class="band" id="skills"><div class="in"><h2>Skills</h2><dl>
+<div><dt>LLM fine-tuning and NLP</dt><dd>PEFT, QLoRA, LoRA, 4-bit quantization (bitsandbytes), Llama, Hugging Face Transformers, Datasets and Hub, mixed-precision training, dialogue state tracking</dd></div>
+<div><dt>LLM applications</dt><dd>RAG, hybrid search, embeddings, BM25, Reciprocal Rank Fusion, chunking, prompt and context engineering, LLM-as-a-judge evaluation, OpenAI API, Gemini API</dd></div>
+<div><dt>Machine learning and data</dt><dd>Python, PyTorch, TensorFlow / Keras, scikit-learn, Pandas, NumPy, CNNs, transfer learning, Gradient Boosting, K-Means, PCA, feature engineering, data-quality auditing</dd></div>
+<div><dt>Deployment and tools</dt><dd>Docker, Docker Compose, AWS EC2, SQLite, Power BI, Git / GitHub, Jupyter, Colab, Kaggle</dd></div>
+<div><dt>Languages</dt><dd>Arabic (native), English (professional working proficiency)</dd></div></dl></div></section></main>
+
+<footer class="band end" id="contact"><div class="in"><h2>Hiring for an AI or ML role in the GCC?</h2><a class="mail" href="mailto:mhmd.nsem04@gmail.com">mhmd.nsem04@gmail.com</a>
+<div class="links"><a href="https://linkedin.com/in/mhmd-nsem-shehab-a564242b9">LinkedIn</a><a href="https://github.com/howxyz">GitHub</a><a href="https://huggingface.co/howxyz">Hugging Face</a><a href="#top">Back to top</a></div></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const C=[['00:40','Lina','Let us start with the launch plan.'],['03:15','Omar','The app is ready, but testing needs one more week.'],['06:50','Sara','Then we move the launch to 14 March.'],['10:05','Lina','Ads will take 4,000 of the budget.'],['13:30','Omar','Hosting costs doubled last month.'],['17:10','Sara','I will ask finance to approve the extra spend.'],['20:45','Lina','Customers keep asking for Arabic support.'],['24:20','Omar','I can finish the Arabic screens by Thursday.'],['28:00','Sara','Send me the test report before then.'],['31:35','Lina','Agreed. We meet again on Sunday.']];
+const Q=[['When do we launch?',[2,0,1,9],[2,1,0,7]],['What is happening with the budget?',[3,5,4,0],[4,3,5,2]],['What did Omar promise?',[7,1,4,6],[7,6,1,8]]];
+$('wave').innerHTML=C.map((c,s)=>`<g>${Array.from({length:14},(_,i)=>{const h=18+170*Math.abs(Math.sin(i*1.9+s*2.3)*Math.cos(i*.7+s))*(.55+.45*Math.sin(Math.PI*(i+.5)/14));return `<rect x="${s*120+i*8+2}" y="${100-h/2}" width="5" height="${h}"/>`}).join('')}</g>`).join('');
+$('qs').innerHTML=Q.map((q,i)=>`<button type="button" id="q${i}">${q[0]}</button>`).join('');
+const show=n=>{const [,kw,me]=Q[n],r=(l,i)=>l.indexOf(i)<0?0:1/(61+l.indexOf(i));
+const top=C.map((_,i)=>[i,r(kw,i)+r(me,i)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+const pos=(l,i)=>l.indexOf(i)<0?'not found':'rank '+(l.indexOf(i)+1);
+[...$('wave').children].forEach((g,i)=>g.classList.toggle('on',top.includes(i)));
+$('hits').innerHTML=top.map(i=>`<li><b>${C[i][1]}, ${C[i][0]}</b>${C[i][2]}<small>Keywords: ${pos(kw,i)}. Meaning: ${pos(me,i)}.</small></li>`).join('');
+Q.forEach((_,i)=>$('q'+i).setAttribute('aria-pressed',i===n))};
+Q.forEach((_,i)=>$('q'+i).addEventListener('click',()=>show(i)));show(0);
+}</script></body></html>
